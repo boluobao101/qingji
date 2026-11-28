@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>轻记 · 减重助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232E6B4F'/%3E%3Cpath d='M16 25c5-2.5 8-6.5 8-12V8h-5.5C13.5 8 9.5 11 9.5 16c0 3.5 2 6 5.5 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M2.5 12h2M19.5 12h2M4.5 19.5l1.4-1.4M18.1 5.9l1.4-1.4"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.5 14a3.5 3.5 0 0 1 7 0"/><path d="M12 13.5l1.8-2.6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 5v14h16"/><path d="M8 15l3.5-4.5 3 2.5L20 7"/><path d="M16 7h4v4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1.6 3.4 4.8 5.6 4.8 9.2a4.8 4.8 0 0 1-9.6 0c0-1.9.7-3.4 2-4.7.2 1.5.8 2.5 2 3.2-.5-2.6-.2-5 .8-7.7z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.1 3.5 5.8 6.7 5.8 9.7a5.8 5.8 0 0 1-11.6 0c0-3 2.7-6.2 5.8-9.7z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4.5 12 2.5-6H21"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.2-2.2 7-5.6 7-10.2V5h-4.8C9.4 5 6 8.2 6 12.4c0 3.2 2 5.2 5.2 5.6"/><path d="M8 16.5c2-3.2 4.6-5.2 8-6.2"/></svg>
+        </span>
+        <span class="brand-name">轻记</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-action="nav" data-view="today"><svg class="icon"><use href="#i-sun"></use></svg><span>今日</span></button>
+        <button class="nav-item" data-action="nav" data-view="weight"><svg class="icon"><use href="#i-scale"></use></svg><span>体重</span></button>
+        <button class="nav-item" data-action="nav" data-view="trends"><svg class="icon"><use href="#i-trend"></use></svg><span>趋势</span></button>
+        <button class="nav-item" data-action="nav" data-view="settings"><svg class="icon"><use href="#i-sliders"></use></svg><span>设置</span></button>
+      </nav>
+      <div class="sidebar-foot">数据仅保存在本机<br>无需联网 · 随时备份</div>
+    </aside>
+
+    <main class="main">
+      <!-- 今日 -->
+      <section class="view" id="view-today">
+        <header class="page-head">
+          <div class="page-title">
+            <h1 id="today-title">今天</h1>
+            <p class="page-sub" id="today-sub"></p>
+          </div>
+          <div class="head-right">
+            <button class="text-btn hidden" id="back-today-btn" data-action="go-today">回到今天</button>
+            <span class="streak-pill" id="streak-pill"></span>
+            <div class="date-nav">
+              <button class="icon-btn" data-action="prev-day" aria-label="前一天"><svg class="icon"><use href="#i-left"></use></svg></button>
+              <button class="date-btn" data-action="pick-day" id="date-btn"></button>
+              <button class="icon-btn" data-action="next-day" aria-label="后一天" id="next-day-btn"><svg class="icon"><use href="#i-right"></use></svg></button>
+            </div>
+          </div>
+        </header>
+        <div class="today-grid">
+          <section class="card calorie-card" id="calorie-card"></section>
+          <section class="card metrics-card" id="metrics-card"></section>
+          <section class="card meals-card" id="meals-card"></section>
+          <section class="card exercise-card" id="exercise-card"></section>
+          <section class="card note-card" id="note-card"></section>
+        </div>
+      </section>
+
+      <!-- 体重 -->
+      <section class="view hidden" id="view-weight">
+        <header class="page-head">
+          <div class="page-title">
+            <h1>体重</h1>
+            <p class="page-sub">关注趋势，而不是单日数字</p>
+          </div>
+          <button class="btn btn-primary" data-action="open-weight">记录体重</button>
+        </header>
+        <div class="weight-grid">
+          <section class="card wide" id="weight-main-card"></section>
+          <section class="card" id="bio-card"></section>
+          <section class="card" id="measure-card"></section>
+          <section class="card wide" id="weight-history-card"></section>
+        </div>
+      </section>
+
+      <!-- 趋势 -->
+      <section class="view hidden" id="view-trends">
+        <header class="page-head">
+          <div class="page-title">
+            <h1>趋势</h1>
+            <p class="page-sub">数据会说话</p>
+          </div>
+        </header>
+        <div class="trends-grid">
+          <section class="card wide" id="trend-calorie-card"></section>
+          <section class="card wide" id="trend-weight-card"></section>
+          <section class="card" id="week-card"></section>
+          <section class="card" id="macro-card"></section>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="view hidden" id="view-settings">
+        <header class="page-head">
+          <div class="page-title">
+            <h1>设置</h1>
+            <p class="page-sub">资料、目标与数据</p>
+          </div>
+        </header>
+        <div class="settings-grid">
+          <section class="card" id="settings-profile"></section>
+          <section class="card" id="settings-goal"></section>
+          <section class="card" id="settings-nutrition"></section>
+          <section class="card" id="settings-data"></section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" aria-label="导入备份文件" hidden>
+  <input type="date" id="date-jump" class="date-jump" tabindex="-1" aria-hidden="true" aria-label="选择日期">
+
+  <!-- 首次引导 -->
+  <div class="overlay" id="onboarding">
+    <div class="onboard-card">
+      <div class="onboard-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.2-2.2 7-5.6 7-10.2V5h-4.8C9.4 5 6 8.2 6 12.4c0 3.2 2 5.2 5.2 5.6"/><path d="M8 16.5c2-3.2 4.6-5.2 8-6.2"/></svg>
+        </span>
+        <span>轻记</span>
+      </div>
+      <h1>开始，轻盈一点。</h1>
+      <p class="onboard-sub">记录饮食、体重与日常，看见身体的变化。所有数据只保存在本机。</p>
+      <form id="onboarding-form" class="onboard-form" novalidate>
+        <div class="field">
+          <label>性别</label>
+          <div class="segmented">
+            <label><input type="radio" name="sex" value="male" aria-label="男" checked><span>男</span></label>
+            <label><input type="radio" name="sex" value="female" aria-label="女"><span>女</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ob-year">出生年份</label>
+          <select id="ob-year" name="birthYear"></select>
+        </div>
+        <div class="field">
+          <label for="ob-height">身高（cm）</label>
+          <input type="number" id="ob-height" name="height" step="0.5" min="120" max="230" placeholder="170" required>
+        </div>
+        <div class="field">
+          <label for="ob-weight">当前体重（kg）</label>
+          <input type="number" id="ob-weight" name="weight" step="0.1" min="30" max="250" placeholder="65.0" required>
+        </div>
+        <div class="field">
+          <label for="ob-target">目标体重（kg）</label>
+          <input type="number" id="ob-target" name="targetWeight" step="0.1" min="30" max="250" placeholder="58.0" required>
+        </div>
+        <div class="field">
+          <label for="ob-activity">日常活动量</label>
+          <select id="ob-activity" name="activity"></select>
+        </div>
+        <div class="field full">
+          <label>减重节奏</label>
+          <div class="pace-grid">
+            <label class="pace-opt"><input type="radio" name="pace" value="0.25" aria-label="缓慢，每周减 0.25 公斤"><span><b>缓慢</b><em>每周 −0.25 kg</em></span></label>
+            <label class="pace-opt"><input type="radio" name="pace" value="0.5" aria-label="稳健，每周减 0.5 公斤" checked><span><b>稳健</b><em>每周 −0.5 kg</em></span></label>
+            <label class="pace-opt"><input type="radio" name="pace" value="0.75" aria-label="较快，每周减 0.75 公斤"><span><b>较快</b><em>每周 −0.75 kg</em></span></label>
+            <label class="pace-opt"><input type="radio" name="pace" value="0" aria-label="保持体重"><span><b>保持</b><em>不设热量缺口</em></span></label>
+          </div>
+        </div>
+        <div class="onboard-preview" id="onboard-preview">填写身高、体重与目标后，这里会显示每日热量预算。</div>
+        <div class="form-error hidden" id="onboard-error"></div>
+        <button class="btn btn-primary btn-block" type="submit">开始使用</button>
+      </form>
+      <p class="onboard-foot">计算结果仅供参考，不构成医疗建议。</p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
